@@ -128,19 +128,6 @@ RobotStatePublisher::RobotStatePublisher(const rclcpp::NodeOptions & options)
       rclcpp::QoS(1).transient_local());
 
     setupURDF(urdf_xml);
-
-    // Now that we have successfully declared the parameters and done all
-    // necessary setup, install the callback for updating parameters.
-    param_cb_ = add_on_set_parameters_callback(
-      [this](const std::vector<rclcpp::Parameter> & parameters) {
-        return parameterUpdate(parameters);
-      });
-
-    parameter_subscription_ = rclcpp::AsyncParametersClient::on_parameter_event(
-      this->get_node_topics_interface(),
-      [this](rcl_interfaces::msg::ParameterEvent::ConstSharedPtr event) {
-        onParameterEvent(event);
-      });
   }
 
   // set publish frequency
@@ -155,8 +142,22 @@ RobotStatePublisher::RobotStatePublisher(const rclcpp::NodeOptions & options)
   // ignore_timestamp_ == true, joint_state messages are accepted, no matter their timestamp
   ignore_timestamp_ = this->declare_parameter("ignore_timestamp", false);
 
+  // Now that we have successfully declared the parameters and done all
+  // necessary setup, install the callback for updating parameters.
+  // This is done in both modes: publish_frequency, frame_prefix and
+  // ignore_timestamp can be changed with the robot description from a topic too.
+  param_cb_ = add_on_set_parameters_callback(
+    [this](const std::vector<rclcpp::Parameter> & parameters) {
+      return parameterUpdate(parameters);
+    });
+
+  parameter_subscription_ = rclcpp::AsyncParametersClient::on_parameter_event(
+    this->get_node_topics_interface(),
+    [this](rcl_interfaces::msg::ParameterEvent::ConstSharedPtr event) {
+      onParameterEvent(event);
+    });
+
   tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
-  static_tf_broadcaster_ = std::make_unique<tf2_ros::StaticTransformBroadcaster>(*this);
 
   auto subscriber_options = rclcpp::SubscriptionOptions();
   subscriber_options.qos_overriding_options =
@@ -313,6 +314,10 @@ void RobotStatePublisher::publishFixedTransforms()
     tf_transform.child_frame_id = frame_prefix + seg.tip;
     tf_transforms.push_back(tf_transform);
   }
+  // A StaticTransformBroadcaster keeps all the transforms it has sent, and
+  // republishes them. Use a new one, so the transforms of the joints that were
+  // removed, or with the old frame_prefix, are not published anymore.
+  static_tf_broadcaster_ = std::make_unique<tf2_ros::StaticTransformBroadcaster>(*this);
   static_tf_broadcaster_->sendTransform(tf_transforms);
 }
 
@@ -444,6 +449,7 @@ void RobotStatePublisher::onParameterEvent(
       publish_frequency_ = it.second->value.double_value;
     } else if (name == "frame_prefix") {
       frame_prefix_ = it.second->value.string_value;
+      publishFixedTransforms();
     } else if (name == "ignore_timestamp") {
       ignore_timestamp_ = it.second->value.bool_value;
     }
