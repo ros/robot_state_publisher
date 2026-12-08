@@ -52,7 +52,9 @@ Things to know:
 * A ``mimic`` joint follows another joint: its position is ``multiplier * position + offset``.
   It doesn't need to be in ``/joint_states``.
 * ``floating`` joints are not published: another node, like a localization node, must publish them.
-* ``JointState`` messages need a stamp (``header.stamp``): see :ref:`Known issues`.
+* ``JointState`` messages need a stamp (``header.stamp``): messages without one are ignored, with a warning.
+  ``ros2 topic pub`` needs ``header: {stamp: now}``.
+  With ``ignore_timestamp``, they are published with the stamp 0: tf2 can only use them for the latest transform, not at a given time.
 
 2. Topics
 ---------
@@ -147,9 +149,6 @@ The ``launch`` directory of this package has more examples, in Python and XML.
 5. Known issues
 ---------------
 
-* ``JointState`` messages without a stamp (``header.stamp`` is 0) are ignored, without a warning: nothing is published on ``/tf``.
-  ``ros2 topic pub`` needs ``header: {stamp: now}``.
-  With ``ignore_timestamp``, they are published with the stamp 0: tf2 can only use them for the latest transform, not at a given time.
 * Changing ``frame_prefix`` while the node runs only changes ``/tf``: ``/tf_static`` keeps the old prefix, until the URDF changes.
 * With ``use_robot_description_topic``, changing ``publish_frequency``, ``ignore_timestamp`` or ``frame_prefix`` while the node runs has no effect,
   and ``publish_frequency`` accepts invalid values, like 0.
