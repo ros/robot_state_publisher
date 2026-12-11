@@ -2,8 +2,8 @@
 Changelog for package robot_state_publisher
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.6.4 (2026-12-11)
+------------------
 * Add rosdoc2 documentation (`#261 <https://github.com/ros/robot_state_publisher/issues/261>`_)
   Usage guide, tutorial with a small arm, screenshots, diagrams of the
   data flow and of the tf tree, and the known issues.
