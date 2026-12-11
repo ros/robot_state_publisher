@@ -154,4 +154,3 @@ The ``launch`` directory of this package has more examples, in Python and XML.
 * With ``use_robot_description_topic``, changing ``publish_frequency``, ``ignore_timestamp`` or ``frame_prefix`` while the node runs has no effect,
   and ``publish_frequency`` accepts invalid values, like 0.
 * When the URDF changes, the fixed joints that were removed stay on ``/tf_static``.
-* The C++ API documentation of ``publishTransforms()`` and ``publishFixedTransforms()`` names the topics ``/tf2`` and ``/tf2_static``: they are ``/tf`` and ``/tf_static``.
