@@ -2,6 +2,33 @@
 Changelog for package robot_state_publisher
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add rosdoc2 documentation (`#261 <https://github.com/ros/robot_state_publisher/issues/261>`_)
+  Usage guide, tutorial with a small arm, screenshots, diagrams of the
+  data flow and of the tf tree, and the known issues.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Remove the dependency on xacro. (`#258 <https://github.com/ros/robot_state_publisher/issues/258>`_)
+  xacro is not part of the ROS 2 core, but robot_state_publisher is in
+  the ros_base variant, so the exec_depend added for the launch examples
+  dragged xacro into the core set of packages.  That's inverted, and
+  can cause problems for core CI if xacro is failing to build for some
+  reason.
+  Keep examples for every mechanism the xacro examples demonstrated, but
+  make them xacro-free:
+  * rsp-launch-xacro-api.py -> rsp-launch-urdf-generated.py: generate the
+  URDF string in Python (with string.Template) instead of the xacro API.
+  * rsp-launch-xacro-command-subst.py -> rsp-launch-urdf-command-subst.py
+  and rsp-launch-xacro-popen.py -> rsp-launch-urdf-popen.py: run cat on
+  the plain URDF instead of xacro on the .xacro file.
+  * Drop rsp-launch-xacro-command-subst.xml, since without xacro it is
+  identical to the existing rsp-launch-urdf-file.xml.
+  * Drop urdf/test-desc.urdf.xacro, which no longer has any users.
+  The comments note that any program printing a URDF, such as xacro, can
+  be substituted in the same way.
+  Co-authored-by: Claude Fable 5.1 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Chris Lalancette
+
 3.6.3 (2026-10-22)
 ------------------
 * Added missing dependencies (`#255 <https://github.com/ros/robot_state_publisher/issues/255>`_)
