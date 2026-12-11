@@ -331,6 +331,15 @@ void RobotStatePublisher::callbackJointState(
     return;
   }
 
+  // A message without a stamp is never newer than the last one published: it would be
+  // ignored silently. Most of the time, the publisher forgot to set header.stamp.
+  if (!ignore_timestamp_ && rclcpp::Time(state->header.stamp).nanoseconds() == 0) {
+    RCLCPP_WARN_ONCE(
+      get_logger(), "Robot state publisher ignored a JointState message without a stamp "
+      "(header.stamp is 0). Set header.stamp, or the parameter ignore_timestamp to true.");
+    return;
+  }
+
   // check if we moved backwards in time (e.g. when playing a bag file)
   rclcpp::Time now = this->now();
   if (last_callback_time_.nanoseconds() > now.nanoseconds()) {
