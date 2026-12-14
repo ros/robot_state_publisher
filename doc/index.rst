@@ -145,10 +145,3 @@ makes it fail with ``Couldn't parse parameter override rule``. Launch files don'
 The ``launch`` directory of this package has more examples, in Python and XML.
 
 ``robot_state_publisher`` is also a component, ``robot_state_publisher::RobotStatePublisher``, that can be loaded in a component container.
-
-.. _Known issues:
-
-5. Known issues
----------------
-
-* The C++ API documentation of ``publishTransforms()`` and ``publishFixedTransforms()`` names the topics ``/tf2`` and ``/tf2_static``: they are ``/tf`` and ``/tf_static``.

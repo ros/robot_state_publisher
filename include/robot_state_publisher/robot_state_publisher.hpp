@@ -83,6 +83,13 @@ public:
   explicit RobotStatePublisher(const rclcpp::NodeOptions & options);
 
 protected:
+  /// Parse a URDF into a URDF model and a KDL tree.
+  /**
+   * \param[in] urdf_xml The string representing the URDF XML.
+   * \param[out] model The URDF model, filled from urdf_xml.
+   * \return The KDL tree of the robot.
+   * \throws std::runtime_error if the URDF can't be parsed, or converted to a KDL tree.
+   */
   KDL::Tree parseURDF(const std::string & urdf_xml, urdf::Model & model);
 
   /// Setup the URDF for use.
@@ -99,13 +106,14 @@ protected:
   /// Recursive method to add all children to the internal segment list.
   /**
    *
+   * \param[in] model The URDF model, to find the type of the joints.
    * \param[in] segment An iterator to the SegmentMap to add to the internal segment list.
    */
   void addChildren(
     const urdf::Model & model,
     const KDL::SegmentMap::const_iterator segment);
 
-  /// Publish transforms to /tf2.
+  /// Publish the transforms of the moving joints to /tf.
   /**
    * This method is called by callbackJointState() when new transforms are available and need to be published.
    *
@@ -116,7 +124,10 @@ protected:
     const std::map<std::string, double> & joint_positions,
     const builtin_interfaces::msg::Time & time);
 
-  /// Publish fixed transforms at startup time to /tf2_static.
+  /// Publish the transforms of the fixed joints to /tf_static.
+  /**
+   * This method is called at startup, and when the URDF changes.
+   */
   void publishFixedTransforms();
 
   /// The callback that is called when a new JointState message is received.
