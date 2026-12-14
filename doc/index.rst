@@ -52,7 +52,9 @@ Things to know:
 * A ``mimic`` joint follows another joint: its position is ``multiplier * position + offset``.
   It doesn't need to be in ``/joint_states``.
 * ``floating`` joints are not published: another node, like a localization node, must publish them.
-* ``JointState`` messages need a stamp (``header.stamp``): see :ref:`Known issues`.
+* ``JointState`` messages need a stamp (``header.stamp``): messages without one are ignored, with a warning.
+  ``ros2 topic pub`` needs ``header: {stamp: now}``.
+  With ``ignore_timestamp``, they are published with the stamp 0: tf2 can only use them for the latest transform, not at a given time.
 
 2. Topics
 ---------
@@ -143,12 +145,3 @@ makes it fail with ``Couldn't parse parameter override rule``. Launch files don'
 The ``launch`` directory of this package has more examples, in Python and XML.
 
 ``robot_state_publisher`` is also a component, ``robot_state_publisher::RobotStatePublisher``, that can be loaded in a component container.
-
-.. _Known issues:
-
-5. Known issues
----------------
-
-* ``JointState`` messages without a stamp (``header.stamp`` is 0) are ignored, without a warning: nothing is published on ``/tf``.
-  ``ros2 topic pub`` needs ``header: {stamp: now}``.
-  With ``ignore_timestamp``, they are published with the stamp 0: tf2 can only use them for the latest transform, not at a given time.
