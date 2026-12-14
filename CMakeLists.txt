@@ -122,6 +122,19 @@ if(BUILD_TESTING)
   add_launch_test(test/two_links_change_fixed_joint-launch.py
     ARGS "test_exe:=$<TARGET_FILE:test_two_links_change_fixed_joint>")
 
+  add_executable(test_two_links_change_frame_prefix test/test_two_links_change_frame_prefix.cpp)
+  target_include_directories(test_two_links_change_frame_prefix PRIVATE ${GTEST_INCLUDE_DIRS})
+  target_link_libraries(test_two_links_change_frame_prefix PRIVATE
+    ${GTEST_LIBRARIES}
+    geometry_msgs::geometry_msgs
+    rcl_interfaces::rcl_interfaces
+    rclcpp::rclcpp
+    tf2_ros::tf2_ros
+  )
+  add_launch_test(test/two_links_change_fixed_joint-launch.py
+    TARGET test_two_links_change_frame_prefix_launch
+    ARGS "test_exe:=$<TARGET_FILE:test_two_links_change_frame_prefix>")
+
   add_executable(test_change_mimic_joint test/test_change_mimic_joint.cpp)
   target_include_directories(test_change_mimic_joint PRIVATE ${GTEST_INCLUDE_DIRS})
   target_link_libraries(test_change_mimic_joint PRIVATE ${GTEST_LIBRARIES} rclcpp::rclcpp rcl_interfaces::rcl_interfaces)
