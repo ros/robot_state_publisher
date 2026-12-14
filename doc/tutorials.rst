@@ -147,7 +147,7 @@ Stop ``tf2_echo`` with ``Ctrl+C``. The moving joints are not published yet: they
 ------------------------------
 
 Publish the positions of the three moving joints: the shoulder turns 90 degrees, the elbow 45 degrees, and the fingers open by 2 cm.
-``stamp: now`` gives the message the current time: without a stamp, ``robot_state_publisher`` ignores it.
+``stamp: now`` gives the message the current time: without a stamp, ``robot_state_publisher`` ignores it, with a warning.
 
 .. code-block:: console
 
