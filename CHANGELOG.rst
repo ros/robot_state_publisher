@@ -2,6 +2,16 @@
 Changelog for package robot_state_publisher
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Fix the topic names in the API documentation (`#264 <https://github.com/ros/robot_state_publisher/issues/264>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Warn about JointState messages without a stamp (`#263 <https://github.com/ros/robot_state_publisher/issues/263>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Apply parameter changes at runtime in both modes (`#262 <https://github.com/ros/robot_state_publisher/issues/262>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero
+
 3.6.4 (2026-12-11)
 ------------------
 * Add rosdoc2 documentation (`#261 <https://github.com/ros/robot_state_publisher/issues/261>`_)
