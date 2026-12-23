@@ -2,8 +2,8 @@
 Changelog for package robot_state_publisher
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.6.5 (2026-12-23)
+------------------
 * Fix the topic names in the API documentation (`#264 <https://github.com/ros/robot_state_publisher/issues/264>`_)
   Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 * Warn about JointState messages without a stamp (`#263 <https://github.com/ros/robot_state_publisher/issues/263>`_)
