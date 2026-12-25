@@ -48,6 +48,7 @@
 #include "rclcpp/publisher.hpp"
 #include "rclcpp/subscription.hpp"
 #include "rclcpp/time.hpp"
+#include "robot_state_publisher/visibility_control.hpp"
 #include "sensor_msgs/msg/joint_state.hpp"
 #include "std_msgs/msg/string.hpp"
 #include "tf2_ros/static_transform_broadcaster.hpp"
@@ -80,6 +81,7 @@ class RobotStatePublisher : public rclcpp::Node
 {
 public:
   /// Constructor
+  ROBOT_STATE_PUBLISHER_PUBLIC
   explicit RobotStatePublisher(const rclcpp::NodeOptions & options);
 
 protected:
@@ -90,6 +92,7 @@ protected:
    * \return The KDL tree of the robot.
    * \throws std::runtime_error if the URDF can't be parsed, or converted to a KDL tree.
    */
+  ROBOT_STATE_PUBLISHER_PUBLIC
   KDL::Tree parseURDF(const std::string & urdf_xml, urdf::Model & model);
 
   /// Setup the URDF for use.
@@ -101,6 +104,7 @@ protected:
    *
    * \param[in] urdf_xml The string representing the URDF XML.
    */
+  ROBOT_STATE_PUBLISHER_PUBLIC
   void setupURDF(const std::string & urdf_xml);
 
   /// Recursive method to add all children to the internal segment list.
@@ -109,6 +113,7 @@ protected:
    * \param[in] model The URDF model, to find the type of the joints.
    * \param[in] segment An iterator to the SegmentMap to add to the internal segment list.
    */
+  ROBOT_STATE_PUBLISHER_PUBLIC
   void addChildren(
     const urdf::Model & model,
     const KDL::SegmentMap::const_iterator segment);
@@ -120,6 +125,7 @@ protected:
    * \param[in] joint_positions A map of joint names to joint positions.
    * \param[in] time The time at which the joint positions were recorded.
    */
+  ROBOT_STATE_PUBLISHER_PUBLIC
   void publishTransforms(
     const std::map<std::string, double> & joint_positions,
     const builtin_interfaces::msg::Time & time);
@@ -128,6 +134,7 @@ protected:
   /**
    * This method is called at startup, and when the URDF changes.
    */
+  ROBOT_STATE_PUBLISHER_PUBLIC
   void publishFixedTransforms();
 
   /// The callback that is called when a new JointState message is received.
@@ -137,6 +144,7 @@ protected:
    *
    * \param[in] state The JointState message that was delivered.
    */
+  ROBOT_STATE_PUBLISHER_PUBLIC
   void callbackJointState(const sensor_msgs::msg::JointState::ConstSharedPtr state);
 
   /// The callback that is called to check that new parameters are valid.
@@ -146,6 +154,7 @@ protected:
    * \param[in] parameters The vector of parameters that are going to change.
    * \return SetParametersResult with successful set to true on success, false otherwise.
    */
+  ROBOT_STATE_PUBLISHER_PUBLIC
   rcl_interfaces::msg::SetParametersResult parameterUpdate(
     const std::vector<rclcpp::Parameter> & parameters);
 
@@ -155,6 +164,7 @@ protected:
    *
    * \param[in] event The parameter change event that occurred.
    */
+  ROBOT_STATE_PUBLISHER_PUBLIC
   void onParameterEvent(std::shared_ptr<const rcl_interfaces::msg::ParameterEvent> event);
 
   /// A map of dynamic segment names to SegmentPair structures
